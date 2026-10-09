@@ -500,6 +500,114 @@
       .explore-list .section-label { justify-content: center; }
     }
 
+
+    /* ===== Kaggle results — scrolling film strip ===== */
+    .film-strip {
+      position: relative;
+      max-width: 1320px; margin: 0 auto;
+      padding: 0 0 34px;
+      overflow: hidden;
+    }
+    .film-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+      padding: 0 32px 12px;
+    }
+    .film-label {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text-mute);
+    }
+    .film-link {
+      font-size: 0.74rem; font-weight: 600;
+      color: #f0a10a; text-decoration: none;
+      letter-spacing: 0.03em;
+      opacity: 0.85; transition: opacity 0.2s;
+    }
+    .film-link:hover { opacity: 1; }
+
+    .film-viewport {
+      position: relative;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+    .film-track {
+      display: flex; gap: 14px;
+      width: max-content;
+      padding: 4px 0;
+      animation: film-scroll 46s linear infinite;
+    }
+    .film-strip:hover .film-track { animation-play-state: paused; }
+    @keyframes film-scroll {
+      from { transform: translateX(0); }
+      /* the track holds two identical halves, so -50% loops seamlessly */
+      to   { transform: translateX(-50%); }
+    }
+
+    .film-card {
+      position: relative;
+      flex: none;
+      display: flex; align-items: center; gap: 13px;
+      min-width: 272px;
+      padding: 13px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    }
+    .film-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(240, 161, 10, 0.45);
+      background: linear-gradient(135deg, rgba(240,161,10,0.1), rgba(255,255,255,0.02));
+    }
+    .film-rank {
+      display: flex; align-items: baseline; gap: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+    .film-rank strong {
+      font-size: 1.5rem; font-weight: 700; line-height: 1;
+      color: var(--text);
+    }
+    .film-card.gold .film-rank strong {
+      background: linear-gradient(135deg, #ffd75e, #e6a100);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .film-rank span {
+      font-size: 0.72rem; color: var(--text-mute);
+    }
+    .film-body { min-width: 0; }
+    .film-name {
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .film-sub {
+      font-size: 0.72rem; color: var(--text-mute);
+      margin-top: 2px; white-space: nowrap;
+    }
+    .film-medal {
+      position: absolute; top: 10px; right: 12px;
+      width: 9px; height: 10px;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+    .film-card.gold   .film-medal { background: linear-gradient(135deg, #ffd75e, #e6a100); }
+    .film-card.silver .film-medal { background: linear-gradient(135deg, #e8edf3, #9aa7b5); }
+    .film-card.bronze .film-medal { background: linear-gradient(135deg, #e3b183, #a9682f); }
+
+    @media (max-width: 700px) {
+      .film-head { padding: 0 20px 10px; }
+      .film-card { min-width: 232px; padding: 11px 14px; }
+      .film-rank strong { font-size: 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .film-track { animation: none; }
+      .film-viewport { overflow-x: auto; }
+    }
+
     /* ===== Page footer (very minimal) ===== */
     .page-footer {
       max-width: 1320px; margin: 0 auto;
@@ -882,6 +990,115 @@
     </div>
   </section>
 
+
+  <!-- Kaggle competition results — continuously scrolling film strip -->
+  <section class="film-strip" aria-label="Kaggle competition results">
+    <div class="film-head">
+      <span class="film-label" data-i18n="film.label">Kaggle Competition Results</span>
+      <a class="film-link" href="https://www.kaggle.com/analyticaobscura" target="_blank" rel="noopener" data-i18n="film.profile">View profile</a>
+    </div>
+    <div class="film-viewport">
+      <div class="film-track">
+          <div class="film-card gold">
+            <div class="film-rank"><strong>1</strong><span>/ 1391</span></div>
+            <div class="film-body">
+              <div class="film-name">Vesuvius Challenge</div>
+              <div class="film-sub">Surface Detection</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card silver">
+            <div class="film-rank"><strong>26</strong><span>/ 2963</span></div>
+            <div class="film-body">
+              <div class="film-name">NeuroGolf Championship 2026</div>
+              <div class="film-sub">ARC-AGI · Research</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card silver">
+            <div class="film-rank"><strong>33</strong><span>/ 2674</span></div>
+            <div class="film-body">
+              <div class="film-name">Deep Past Challenge</div>
+              <div class="film-sub">Akkadian → English</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card silver">
+            <div class="film-rank"><strong>47</strong><span>/ 3947</span></div>
+            <div class="film-body">
+              <div class="film-name">Biohub Cell Tracking</div>
+              <div class="film-sub">3D Cell Detection</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card silver">
+            <div class="film-rank"><strong>64</strong><span>/ 3357</span></div>
+            <div class="film-body">
+              <div class="film-name">Santa 2025</div>
+              <div class="film-sub">Tree Packing Optimisation</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card silver">
+            <div class="film-rank"><strong>76</strong><span>/ 1899</span></div>
+            <div class="film-body">
+              <div class="film-name">NFL Big Data Bowl 2026</div>
+              <div class="film-sub">Player Movement Prediction</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card gold">
+            <div class="film-rank"><strong>1</strong><span>/ 1391</span></div>
+            <div class="film-body">
+              <div class="film-name">Vesuvius Challenge</div>
+              <div class="film-sub">Surface Detection</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card silver">
+            <div class="film-rank"><strong>26</strong><span>/ 2963</span></div>
+            <div class="film-body">
+              <div class="film-name">NeuroGolf Championship 2026</div>
+              <div class="film-sub">ARC-AGI · Research</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card silver">
+            <div class="film-rank"><strong>33</strong><span>/ 2674</span></div>
+            <div class="film-body">
+              <div class="film-name">Deep Past Challenge</div>
+              <div class="film-sub">Akkadian → English</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card silver">
+            <div class="film-rank"><strong>47</strong><span>/ 3947</span></div>
+            <div class="film-body">
+              <div class="film-name">Biohub Cell Tracking</div>
+              <div class="film-sub">3D Cell Detection</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card silver">
+            <div class="film-rank"><strong>64</strong><span>/ 3357</span></div>
+            <div class="film-body">
+              <div class="film-name">Santa 2025</div>
+              <div class="film-sub">Tree Packing Optimisation</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+          <div class="film-card silver">
+            <div class="film-rank"><strong>76</strong><span>/ 1899</span></div>
+            <div class="film-body">
+              <div class="film-name">NFL Big Data Bowl 2026</div>
+              <div class="film-sub">Player Movement Prediction</div>
+            </div>
+            <span class="film-medal"></span>
+          </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="page-footer">
     <div data-i18n="footer.copy">© Ozan M. · Portfolio</div>
     <div class="footer-links">
@@ -937,6 +1154,8 @@
         'proof.ing':        'İNG HUB Datathon — Top 8',
         'proof.haier':      'Haier Europe Datathon — Top 4',
         'proof.vesuvius':   'Vesuvius Challenge — 1/1391',
+        'film.label':       'Kaggle Yarışma Dereceleri',
+        'film.profile':     'Profili gör →',
         'hero.cta.work':    'ML Çalışmalarını Gör',
         'hero.cta.contact': 'İletişime Geç',
 
@@ -975,6 +1194,8 @@
         'proof.ing':        'İNG HUB Datathon — Top 8',
         'proof.haier':      'Haier Europe Datathon — Top 4',
         'proof.vesuvius':   'Vesuvius Challenge — 1/1391',
+        'film.label':       'Kaggle Competition Results',
+        'film.profile':     'View profile →',
         'hero.cta.work':    'View ML Work',
         'hero.cta.contact': 'Get in Touch',
 
