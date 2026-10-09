@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>404 — Sayfa bulunamadı · Ozan Mohurcu</title>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07070a;
+      --text: #f4f4f5;
+      --text-dim: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.08);
+      --gold: #f0a10a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 32px;
+      background: radial-gradient(1200px 600px at 50% -10%, #12121a 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+      text-align: center;
+    }
+    .wrap { max-width: 560px; }
+    .code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(5rem, 18vw, 9rem);
+      font-weight: 700; line-height: 1;
+      background: linear-gradient(135deg, #ffd75e, var(--gold));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      margin: 0 0 8px;
+    }
+    h1 { font-size: 1.45rem; font-weight: 800; margin: 0 0 10px; }
+    p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.65; margin: 0 0 28px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .links a {
+      padding: 9px 16px; border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-dim); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .links a:hover {
+      color: var(--text);
+      border-color: rgba(240, 161, 10, 0.6);
+      background: rgba(240, 161, 10, 0.1);
+    }
+    .links a.primary {
+      background: rgba(240, 161, 10, 0.14);
+      border-color: rgba(240, 161, 10, 0.5);
+      color: #ffd75e; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="code">404</div>
+    <h1>Bu sayfa bulunamadı</h1>
+    <p>Adres taşınmış veya hiç var olmamış olabilir. Aşağıdan devam edebilirsin.</p>
+    <nav class="links">
+      <a class="primary" href="/">Ana Sayfa</a>
+      <a href="/ml/">Machine Learning</a>
+      <a href="/power-bi/">Power BI</a>
+      <a href="/python/">Python</a>
+      <a href="/computer-vision/">Computer Vision</a>
+      <a href="/nlp/">NLP</a>
+      <a href="/live/">Live Projects</a>
+      <a href="/resume/">Özgeçmiş</a>
+      <a href="/contact/">İletişim</a>
+    </nav>
+  </main>
+</body>
+</html>

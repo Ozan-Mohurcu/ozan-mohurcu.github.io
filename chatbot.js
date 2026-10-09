@@ -243,14 +243,14 @@
 
 document.addEventListener("DOMContentLoaded", function () {
     const NAV = {
-        resume: { label: "Resume / CV", href: "resume.html" },
-        contact: { label: "Contact", href: "contact.html" },
-        powerbi: { label: "Power BI Projects", href: "Power%20BI%20Projects.html" },
-        python: { label: "Python Projects", href: "Python.html" },
-        ml: { label: "Machine Learning Projects", href: "ML%20Projects.html" },
-        vision: { label: "Computer Vision / CNN Projects", href: "ComputerVision.html" },
-        nlp: { label: "NLP Projects", href: "NLP.html" },
-        live: { label: "Live Projects", href: "LiveProjects.html" },
+        resume: { label: "Resume / CV", href: "/resume/" },
+        contact: { label: "Contact", href: "/contact/" },
+        powerbi: { label: "Power BI Projects", href: "/power-bi/" },
+        python: { label: "Python Projects", href: "/python/" },
+        ml: { label: "Machine Learning Projects", href: "/ml/" },
+        vision: { label: "Computer Vision / CNN Projects", href: "/computer-vision/" },
+        nlp: { label: "NLP Projects", href: "/nlp/" },
+        live: { label: "Live Projects", href: "/live/" },
         github: { label: "GitHub", href: "https://github.com/Ozan-Mohurcu" },
         linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/ozanmhrc/" },
         kaggle: { label: "Kaggle", href: "https://www.kaggle.com/analyticaobscura" }

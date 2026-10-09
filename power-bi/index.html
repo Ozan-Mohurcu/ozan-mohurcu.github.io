@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Power BI projects by Ozan M. — interactive business dashboards." />
+  <meta name="author" content="Ozan M." />
+  <title>Power BI Projects — Ozan M.</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XL6YG0LSV2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XL6YG0LSV2');
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #07070a;
+      --bg-soft: #0d0d12;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-2: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f4f5;
+      --text-dim: #a1a1aa;
+      --text-mute: #71717a;
+      --violet: #3b82f6;
+      --indigo: #0ea5e9;
+      --cyan: #22d3ee;
+      --pink: #06b6d4;
+      --emerald: #10b981;
+      --grad-1: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 50%, #22d3ee 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: var(--bg); }
+    body {
+      background: transparent;
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    #bg-canvas {
+      position: fixed; inset: 0;
+      width: 100vw; height: 100vh;
+      z-index: 0; pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 1.8s cubic-bezier(.2,.8,.2,1);
+    }
+    #bg-canvas.recede { opacity: 0.18; }
+    .vignette {
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse 90% 70% at 50% 30%, transparent 40%, rgba(7,7,10,0.55) 100%);
+      z-index: 0; pointer-events: none;
+      transition: background 1.8s ease;
+    }
+    .vignette.recede {
+      background: radial-gradient(ellipse 90% 80% at 50% 50%,
+                                  rgba(7,7,10,0.78) 0%,
+                                  rgba(7,7,10,0.6) 50%,
+                                  rgba(7,7,10,0.4) 100%);
+    }
+
+    .nav, .hero, .cards, .page-footer { position: relative; z-index: 1; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 7, 10, 0.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1320px; margin: 0 auto;
+      padding: 18px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em;
+      background: var(--grad-1); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; gap: 26px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500; color: var(--text-dim);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--text); position: relative; }
+    .nav-links a.active::after {
+      content: ""; position: absolute;
+      left: 0; right: 0; bottom: -6px; height: 2px;
+      background: var(--grad-1); border-radius: 2px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      margin-left: 6px;
+    }
+    .lang-btn {
+      background: transparent; border: none;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-btn.active { background: var(--text); color: var(--bg); }
+    .lang-btn:not(.active):hover { color: var(--text); }
+
+    .hero {
+      max-width: 1200px; margin: 0 auto;
+      padding: 56px 32px 32px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800; letter-spacing: -0.035em; line-height: 1.05;
+    }
+    .hero h1 .accent {
+      background: var(--grad-1); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .cards {
+      max-width: 1200px; margin: 0 auto;
+      padding: 40px 32px 80px;
+      display: flex; flex-direction: column; gap: 32px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.2s cubic-bezier(.2,.8,.2,1),
+                  transform 1.2s cubic-bezier(.2,.8,.2,1);
+    }
+    .cards.ready { opacity: 1; transform: translateY(0); }
+    .card-wrap { position: relative; }
+    .card {
+      position: relative;
+      padding: 32px;
+      border-radius: 24px;
+      background: rgba(13, 13, 18, 0.72);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: center;
+      overflow: hidden;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; border-radius: 24px;
+      background: radial-gradient(600px circle at var(--mx,50%) var(--my,50%),
+        rgba(59,130,246,0.18), transparent 40%);
+      opacity: 0; transition: opacity 0.4s;
+      pointer-events: none; z-index: 1;
+    }
+    .card:hover::before { opacity: 1; }
+    .card:hover {
+      border-color: rgba(59,130,246,0.3);
+      box-shadow: 0 30px 60px -25px rgba(59,130,246,0.4);
+    }
+    .card::after {
+      content: ""; position: absolute;
+      top: 0; left: 0; height: 2px; width: 0;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+      z-index: 2;
+    }
+    .card.in-view::after { width: 100%; }
+
+    .image-frame {
+      position: relative;
+      width: 100%; aspect-ratio: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      z-index: 2;
+    }
+    .image-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.6s cubic-bezier(.2, .8, .2, 1);
+    }
+    .card:hover .image-frame img { transform: scale(1.08); }
+
+    .content { position: relative; z-index: 2; }
+    .card h3 {
+      font-size: 1.45rem; font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .card h3 .underline { position: relative; display: inline-block; }
+    .card h3 .underline::after {
+      content: ""; position: absolute;
+      left: 0; bottom: -4px; height: 2px; width: 100%;
+      background: var(--violet);
+      transform-origin: left; transform: scaleX(0);
+      transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+    }
+    .card:hover h3 .underline::after { transform: scaleX(1); }
+    .card p {
+      color: var(--text-dim); line-height: 1.65;
+      font-size: 0.94rem;
+      margin-bottom: 0;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tag {
+      padding: 4px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: var(--text-dim);
+    }
+
+    .card .reveal-item {
+      opacity: 0;
+      transform: translateY(30px);
+      filter: blur(8px);
+      transition: opacity 0.8s cubic-bezier(.2,.8,.2,1),
+                  transform 0.8s cubic-bezier(.2,.8,.2,1),
+                  filter 0.8s ease;
+    }
+    .card.in-view .reveal-item {
+      opacity: 1; transform: translateY(0); filter: blur(0);
+    }
+    .card.in-view .reveal-item:nth-child(1) { transition-delay: 0s; }
+    .card.in-view .reveal-item:nth-child(2) { transition-delay: 0.12s; }
+    .card.in-view .reveal-item:nth-child(3) { transition-delay: 0.24s; }
+    .card.in-view .reveal-item:nth-child(4) { transition-delay: 0.36s; }
+
+    @media (max-width: 768px) {
+      .card { grid-template-columns: 1fr; padding: 24px; }
+      .image-frame { max-width: 280px; margin: 0 auto; }
+    }
+
+    .page-footer {
+      max-width: 1320px; margin: 0 auto;
+      padding: 30px 32px 50px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+      color: var(--text-mute); font-size: 0.82rem;
+    }
+    .page-footer .footer-links { display: flex; gap: 18px; }
+    .page-footer .footer-links a:hover { color: var(--text); }
+
+    /* ===== Dashboard hover preview (full-screen tooltip) ===== */
+    .img-preview-overlay {
+      position: fixed; inset: 0;
+      background: rgba(2, 4, 10, 0.88);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999;
+      padding: 40px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .img-preview-overlay.show { opacity: 1; }
+    .img-preview-img {
+      max-width: 94vw;
+      max-height: 88vh;
+      width: auto; height: auto;
+      border-radius: 16px;
+      box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 0 60px rgba(59, 130, 246, 0.18);
+      transform: scale(0.94);
+      transition: transform 0.45s cubic-bezier(.2,.8,.2,1);
+    }
+    .img-preview-overlay.show .img-preview-img { transform: scale(1); }
+    .img-preview-caption {
+      position: absolute;
+      bottom: 22px; left: 50%;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 6px 14px;
+      background: rgba(13, 13, 18, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+    /* Make small image hint that it expands */
+    .card .image-frame { cursor: zoom-in; }
+
+    /* ===== Mobile responsiveness (≤ 768px) ===== */
+    @media (max-width: 768px) {
+      .nav-inner {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 16px;
+      }
+      .nav-links {
+        width: 100%;
+        gap: 16px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 2px;
+        justify-content: flex-start;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { white-space: nowrap; flex-shrink: 0; }
+      .lang-switch { flex-shrink: 0; }
+      .brand { font-size: 0.95rem; }
+      .hero { padding: 36px 20px 16px !important; }
+      .cards, .explore, main.contact, main.cv, .page-main {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+      }
+      .page-footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        padding: 22px 18px 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">Ozan M. · Data Scientist</a>
+      <div class="nav-links">
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="/resume/" data-i18n="nav.resume">Resume</a>
+        <a href="/ml/" data-i18n="nav.ml">ML</a>
+        <a href="/power-bi/" class="active" data-i18n="nav.powerbi">Power BI</a>
+        <a href="/python/" data-i18n="nav.python">Python</a>
+        <a href="/computer-vision/" data-i18n="nav.cnn">CNN</a>
+        <a href="/nlp/" data-i18n="nav.nlp">NLP</a>
+        <a href="/live/" data-i18n="nav.live">Live</a>
+        <a href="/contact/" data-i18n="nav.contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="tr" type="button">TR</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1><span data-i18n="bi.title.pre">Power BI</span> <span class="accent" data-i18n="bi.title.accent">Projects</span></h1>
+  </section>
+
+  <section class="cards">
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/dashboard.png" alt="Nigeria Auto Market" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Market Analysis</span><span class="tag">Auto</span><span class="tag">KPI</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.nigeria.title">Nijerya Araba Pazarı</span></h3>
+        <p class="reveal-item" data-i18n="bi.nigeria.desc">Nijerya Otomobil Pazarı Pano — stratejik pazar analizi için marka performansı, pazar payı ve tüketici eğilimleri gibi temel otomotiv metriklerini etkileşimli görsellerle sunar.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/page1.png" alt="Coffee Sales" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Sales</span><span class="tag">Trends</span><span class="tag">Category Mix</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.coffee.title">Kahve Satış Panosu</span></h3>
+        <p class="reveal-item" data-i18n="bi.coffee.desc">Kahve satış performansını, trendleri ve kategori dağılımlarını temiz ve görsel bir tasarımla analiz eden etkileşimli Power BI panosu.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/smart1.png" alt="Smartwatch Performance" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Sales Tracking</span><span class="tag">Wearables</span><span class="tag">Real-time</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.smart.title">Akıllı Saat Performans İzleyici</span></h3>
+        <p class="reveal-item" data-i18n="bi.smart.desc">Akıllı saat satış verilerini görselleştirerek satış performansını gerçek zamanlı takip eden pano. Satış trendlerini çeşitli ölçümler ve grafiklerle analiz ederek stratejik kararlar almanıza yardımcı olur.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/car1.png" alt="Car Sales Dashboard" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Sales</span><span class="tag">Targets</span><span class="tag">Revenue</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.car.title">Araç Satış Gösterge Paneli</span></h3>
+        <p class="reveal-item" data-i18n="bi.car.desc">Satış verilerini gerçek zamanlı analiz için görselleştiren Power BI panosu. Satış hedefleri, gelir, ürün performansı ve müşteri sayısı gibi temel metrikleri etkili görsellerle sunar.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/global1.png" alt="Global Superstore" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Retail</span><span class="tag">Customer Behavior</span><span class="tag">Trends</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.global.title">Global Süpermarket Projesi</span></h3>
+        <p class="reveal-item" data-i18n="bi.global.desc">Bir perakende mağazasının satış verilerini Power BI ile analiz edip görselleştirdiğimiz proje. Amaç, iş kararlarını desteklemek için satış trendlerini, müşteri davranışlarını ve popüler ürünleri belirlemekti.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/crime1.png" alt="Washington D.C. Crimes" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Geo-Analytics</span><span class="tag">Crime</span><span class="tag">Time-Series</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.crime.title">Washington D.C. Suçları</span></h3>
+        <p class="reveal-item" data-i18n="bi.crime.desc">Washington D.C. suç verilerini türe, konuma ve zamana göre görselleştirerek güvenlik stratejilerini geliştirmek için içgörüler sağlayan pano.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/titanic.png" alt="Titanic Analysis" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Demographics</span><span class="tag">Survival</span><span class="tag">EDA</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.titanic.title">Titanic Yolcu Analizi</span></h3>
+        <p class="reveal-item" data-i18n="bi.titanic.desc">Yaş, sınıf, cinsiyet ve hayatta kalma oranları gibi temel yolcu verilerini görselleştiren Power BI panosu. Hayatta kalmayı etkileyen faktörler hakkında bilgi sağlar.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/Lojistic.png" alt="Logistics Operations" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Operations</span><span class="tag">Supply Chain</span><span class="tag">KPI</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.logistics.title">Operasyon &amp; Lojistik Performans</span></h3>
+        <p class="reveal-item" data-i18n="bi.logistics.desc">Operasyon ve lojistik süreçlerini KPI'lar, stok durumu, teslimat süreleri ve tedarik zinciri performansıyla interaktif grafiklerle görselleştiren dashboard.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/appstore.png" alt="Mobile App Analytics" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Mobile</span><span class="tag">Play Store</span><span class="tag">Reviews</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.mobile.title">Mobil Uygulama Performans Dashboard'u</span></h3>
+        <p class="reveal-item" data-i18n="bi.mobile.desc">Play Store mobil uygulama performansını KPI'lar, indirme sayıları, kullanıcı yorumları, değerlendirme puanları ve gelir trendleriyle interaktif grafiklerde sunan dashboard.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/hr.png" alt="HR Performance" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">HR Analytics</span><span class="tag">Turnover</span><span class="tag">Engagement</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.hr.title">İnsan Kaynakları Performans Dashboard'u</span></h3>
+        <p class="reveal-item" data-i18n="bi.hr.desc">Çalışan performansı, devamsızlık, turnover, eğitim ve yetkinlik gelişimi gibi İK metriklerini görselleştiren dashboard. KPI'lar, grafikler ve interaktif filtrelerle stratejik karar desteği.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/airline.png" alt="Airline Delays" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Aviation</span><span class="tag">Delay Analysis</span><span class="tag">Operations</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="bi.airline.title">Havayolu Gecikme &amp; Operasyon Dashboard'u</span></h3>
+        <p class="reveal-item" data-i18n="bi.airline.desc">Havayolu uçuşlarındaki gecikme verilerini detaylı görselleştiren dashboard. Uçuş bazlı gecikme süreleri, havaalanı performansları, gecikme nedenleri ve zaman dilimleri interaktif grafiklerle sunulur.</p>
+      </div>
+    </div></div>
+
+  </section>
+
+  <footer class="page-footer">
+    <div data-i18n="footer.copy">© Ozan M. · Portfolio</div>
+    <div class="footer-links">
+      <a href="/contact/" data-i18n="footer.contact">Contact</a>
+      <a href="/resume/" data-i18n="footer.resume">Resume</a>
+      <a href="/ml/" data-i18n="footer.projects">Projects</a>
+    </div>
+  </footer>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    console.log('[bi-bg] Three.js loaded:', THREE.REVISION);
+
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      tr: {
+        'nav.home':'Ana Sayfa','nav.resume':'Özgeçmiş','nav.ml':'ML',
+        'nav.powerbi':'Power BI','nav.python':'Python','nav.cnn':'CNN',
+        'nav.nlp':'NLP','nav.live':'Canlı','nav.contact':'İletişim',
+
+        'bi.title.pre': 'Power BI',
+        'bi.title.accent': 'Projeleri',
+
+        'bi.nigeria.title': 'Nijerya Araba Pazarı',
+        'bi.nigeria.desc': 'Nijerya Otomobil Pazarı Pano — stratejik pazar analizi için marka performansı, pazar payı ve tüketici eğilimleri gibi temel otomotiv metriklerini etkileşimli görsellerle sunar.',
+
+        'bi.coffee.title': 'Kahve Satış Panosu',
+        'bi.coffee.desc': 'Kahve satış performansını, trendleri ve kategori dağılımlarını temiz ve görsel bir tasarımla analiz eden etkileşimli Power BI panosu.',
+
+        'bi.smart.title': 'Akıllı Saat Performans İzleyici',
+        'bi.smart.desc': 'Akıllı saat satış verilerini görselleştirerek satış performansını gerçek zamanlı takip eden pano. Trendler grafiklerle analiz edilip stratejik kararlar destekleniyor.',
+
+        'bi.car.title': 'Araç Satış Gösterge Paneli',
+        'bi.car.desc': 'Satış verilerini gerçek zamanlı analiz için görselleştiren Power BI panosu. Satış hedefleri, gelir, ürün performansı ve müşteri sayısı gibi metrikleri etkili görsellerle sunar.',
+
+        'bi.global.title': 'Global Süpermarket Projesi',
+        'bi.global.desc': 'Bir perakende mağazasının satış verilerini Power BI ile analiz edip görselleştirdiğimiz proje. Satış trendleri, müşteri davranışları ve popüler ürünler belirlendi.',
+
+        'bi.crime.title': 'Washington D.C. Suçları',
+        'bi.crime.desc': 'Washington D.C. suç verilerini türe, konuma ve zamana göre görselleştiren pano. Güvenlik stratejileri için içgörüler sağlar.',
+
+        'bi.titanic.title': 'Titanic Yolcu Analizi',
+        'bi.titanic.desc': 'Yaş, sınıf, cinsiyet ve hayatta kalma oranları gibi temel yolcu verilerini görselleştiren Power BI panosu.',
+
+        'bi.logistics.title': 'Operasyon & Lojistik Performans',
+        'bi.logistics.desc': "Operasyon ve lojistik süreçlerini KPI'lar, stok, teslimat süreleri ve tedarik zinciri performansıyla interaktif görselleştiren dashboard.",
+
+        'bi.mobile.title': "Mobil Uygulama Performans Dashboard'u",
+        'bi.mobile.desc': "Play Store mobil uygulama performansını KPI'lar, indirme sayıları, kullanıcı yorumları ve gelir trendleriyle interaktif sunan dashboard.",
+
+        'bi.hr.title': "İnsan Kaynakları Performans Dashboard'u",
+        'bi.hr.desc': "Çalışan performansı, devamsızlık, turnover, eğitim ve yetkinlik metriklerini görselleştiren İK dashboard'u. Stratejik karar desteği için interaktif filtreler.",
+
+        'bi.airline.title': "Havayolu Gecikme & Operasyon Dashboard'u",
+        'bi.airline.desc': 'Havayolu gecikme verilerini detaylı görselleştiren dashboard. Uçuş bazlı süreler, havaalanı performansları, gecikme nedenleri ve zaman dilimleri interaktif grafiklerle sunulur.',
+
+        'footer.copy':'© Ozan M. · Portfolyo',
+        'footer.contact':'İletişim',
+        'footer.resume':'Özgeçmiş',
+        'footer.projects':'Projeler'
+      },
+      en: {
+        'nav.home':'Home','nav.resume':'Resume','nav.ml':'ML',
+        'nav.powerbi':'Power BI','nav.python':'Python','nav.cnn':'CNN',
+        'nav.nlp':'NLP','nav.live':'Live','nav.contact':'Contact',
+
+        'bi.title.pre': 'Power BI',
+        'bi.title.accent': 'Projects',
+
+        'bi.nigeria.title': 'Nigeria Auto Market',
+        'bi.nigeria.desc': 'Nigeria Automotive Market dashboard — strategic market analysis with brand performance, market share and consumer trend metrics presented through interactive visuals.',
+
+        'bi.coffee.title': 'Coffee Sales Dashboard',
+        'bi.coffee.desc': 'Interactive Power BI dashboard analysing coffee sales performance, trends and category distribution with a clean visual design.',
+
+        'bi.smart.title': 'Smartwatch Performance Tracker',
+        'bi.smart.desc': 'Dashboard visualising smartwatch sales data for real-time performance tracking. Sales trends are analysed through metrics and charts to support strategic decisions.',
+
+        'bi.car.title': 'Car Sales Dashboard',
+        'bi.car.desc': 'Power BI dashboard visualising sales data for real-time analysis. Sales targets, revenue, product performance and customer count are surfaced via effective visuals.',
+
+        'bi.global.title': 'Global Superstore Project',
+        'bi.global.desc': "Retail sales analysis built with Power BI. Identified sales trends, customer behaviour and top-selling products to support business decisions.",
+
+        'bi.crime.title': 'Washington D.C. Crime',
+        'bi.crime.desc': 'Power BI dashboard visualising D.C. crime data by type, location and time, providing insights for security strategy.',
+
+        'bi.titanic.title': 'Titanic Passenger Analysis',
+        'bi.titanic.desc': 'Power BI dashboard visualising passenger data including age, class, gender and survival rates — surfacing factors affecting survival.',
+
+        'bi.logistics.title': 'Operations & Logistics Performance',
+        'bi.logistics.desc': 'Dashboard visualising operations and logistics processes with KPIs, inventory status, delivery times and supply chain performance through interactive charts.',
+
+        'bi.mobile.title': 'Mobile App Performance Dashboard',
+        'bi.mobile.desc': "Dashboard showing Play Store app performance through KPIs, downloads, reviews, ratings and revenue trends with interactive charts.",
+
+        'bi.hr.title': 'Human Resources Performance Dashboard',
+        'bi.hr.desc': 'HR dashboard visualising employee performance, absence, turnover, training and competency growth. KPIs, charts and interactive filters for strategic decisions.',
+
+        'bi.airline.title': 'Airline Delay & Operations Dashboard',
+        'bi.airline.desc': 'Detailed dashboard visualising airline delay data. Flight-level delays, airport performance, delay causes and time windows are presented through interactive charts.',
+
+        'footer.copy':'© Ozan M. · Portfolio',
+        'footer.contact':'Contact',
+        'footer.resume':'Resume',
+        'footer.projects':'Projects'
+      }
+    };
+
+    function applyLang(lang) {
+      if (!i18n[lang]) lang = 'tr';
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n'); const v = i18n[lang][k];
+        if (v !== undefined) el.textContent = v;
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+    }
+    applyLang(localStorage.getItem('lang') || 'tr');
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.addEventListener('click', () => applyLang(b.dataset.lang));
+    });
+
+    /* ============================================================
+       BACKGROUND — 3D BAR GRID + FLOATING DASHBOARD PANELS
+       A 10×10 grid of animated bars with simplex-driven height
+       plus 4 translucent dashboard panels orbiting above.
+       ============================================================ */
+    const canvas = document.getElementById('bg-canvas');
+    const vignetteEl = document.querySelector('.vignette');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 200);
+    camera.position.set(0, 14, 22);
+    camera.lookAt(0, 2, 0);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+    /* === 3D BAR GRID === */
+    const GRID = 10;
+    const BAR_SIZE = 0.7;
+    const BAR_SPACING = 1.1;
+    const barColors = [0x3b82f6, 0x0ea5e9, 0x22d3ee, 0x06b6d4, 0x10b981];
+
+    const bars = [];
+    for (let x = 0; x < GRID; x++) {
+      for (let z = 0; z < GRID; z++) {
+        const color = barColors[(x + z) % barColors.length];
+        const mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(BAR_SIZE, 1, BAR_SIZE),
+          new THREE.MeshBasicMaterial({
+            color, transparent: true, opacity: 0.78,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        const wireMesh = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(BAR_SIZE, 1, BAR_SIZE)),
+          new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.25 })
+        );
+        mesh.add(wireMesh);
+        const px = (x - (GRID - 1) / 2) * BAR_SPACING;
+        const pz = (z - (GRID - 1) / 2) * BAR_SPACING;
+        mesh.position.set(px, 0, pz);
+        scene.add(mesh);
+        bars.push({ mesh, x, z, px, pz });
+      }
+    }
+
+    /* === FLOATING DASHBOARD PANELS ===
+       Each panel is a textured plane drawn with canvas (mini chart sketch). */
+    function makePanelCanvas(kind, accentHex) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 320;
+      const ctx = c.getContext('2d');
+
+      // panel background — frosted glass dark
+      ctx.fillStyle = 'rgba(13, 13, 18, 0.78)';
+      ctx.fillRect(0, 0, c.width, c.height);
+      // border
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+      // header bar
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(4, 4, c.width - 8, 40);
+      // header dots
+      ['#ff5f57','#febc2e','#28c840'].forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(22 + i * 18, 24, 5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      // title text
+      ctx.fillStyle = 'rgba(244,244,245,0.85)';
+      ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.fillText(['REVENUE', 'CONVERSION', 'KPI BOARD', 'TREND'][kind % 4], 90, 30);
+
+      // chart area
+      const cx = 30, cy = 70, cw = c.width - 60, ch = c.height - 110;
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 1;
+      // gridlines
+      for (let i = 1; i < 5; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + (ch / 5) * i);
+        ctx.lineTo(cx + cw, cy + (ch / 5) * i);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = accentHex;
+      ctx.strokeStyle = accentHex;
+      ctx.lineWidth = 3;
+
+      if (kind === 0) {
+        // Line chart
+        ctx.beginPath();
+        const pts = 12;
+        for (let i = 0; i < pts; i++) {
+          const px = cx + (cw / (pts - 1)) * i;
+          const py = cy + ch * (0.3 + Math.sin(i * 0.7) * 0.3 + (i / pts) * 0.2);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        // area fill below
+        ctx.lineTo(cx + cw, cy + ch);
+        ctx.lineTo(cx, cy + ch);
+        ctx.closePath();
+        ctx.globalAlpha = 0.18;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      } else if (kind === 1) {
+        // Bar chart
+        const bars = 8;
+        const bw = cw / bars * 0.7;
+        for (let i = 0; i < bars; i++) {
+          const h = ch * (0.25 + Math.abs(Math.sin(i * 1.3)) * 0.65);
+          const x = cx + (cw / bars) * i + (cw / bars - bw) / 2;
+          const y = cy + ch - h;
+          ctx.fillRect(x, y, bw, h);
+        }
+      } else if (kind === 2) {
+        // Donut chart on the left, KPI numbers on the right
+        const ddraw = (centerX, centerY, r, val) => {
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * val);
+          ctx.strokeStyle = accentHex;
+          ctx.lineWidth = 14;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, r, -Math.PI / 2 + Math.PI * 2 * val, -Math.PI / 2 + Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 14;
+          ctx.stroke();
+        };
+        ddraw(cx + 70, cy + ch / 2, 50, 0.74);
+        // KPI numbers
+        ctx.fillStyle = 'rgba(244,244,245,0.85)';
+        ctx.font = 'bold 36px Inter';
+        ctx.fillText('74%', cx + 50, cy + ch / 2 + 12);
+        ctx.fillStyle = 'rgba(160,160,170,0.8)';
+        ctx.font = '14px Inter';
+        ctx.fillText('GROWTH', cx + 180, cy + 50);
+        ctx.fillStyle = accentHex;
+        ctx.font = 'bold 26px Inter';
+        ctx.fillText('+12.4%', cx + 180, cy + 80);
+        ctx.fillStyle = 'rgba(160,160,170,0.8)';
+        ctx.font = '14px Inter';
+        ctx.fillText('CONVERSION', cx + 180, cy + 120);
+        ctx.fillStyle = accentHex;
+        ctx.font = 'bold 26px Inter';
+        ctx.fillText('38.6%', cx + 180, cy + 150);
+      } else {
+        // Mountain trend (filled area)
+        ctx.beginPath();
+        const pts = 20;
+        for (let i = 0; i < pts; i++) {
+          const px = cx + (cw / (pts - 1)) * i;
+          const py = cy + ch * (0.2 + Math.sin(i * 0.4) * 0.2 + Math.cos(i * 0.7) * 0.2 + 0.2);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.lineTo(cx + cw, cy + ch);
+        ctx.lineTo(cx, cy + ch);
+        ctx.closePath();
+        ctx.globalAlpha = 0.35;
+        ctx.fillStyle = accentHex;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    const panelAccents = ['#22d3ee', '#3b82f6', '#0ea5e9', '#10b981'];
+    const panels = [];
+    for (let i = 0; i < 4; i++) {
+      const tex = makePanelCanvas(i, panelAccents[i]);
+      const mat = new THREE.MeshBasicMaterial({
+        map: tex, transparent: true, opacity: 0.85, depthWrite: false
+      });
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.6), mat);
+      panel.userData = {
+        baseAngle: (i / 4) * Math.PI * 2,
+        radius: 8 + (i % 2) * 1.5,
+        height: 5 + i * 1.2,
+        spinSpeed: 0.08 + i * 0.02,
+        bobPhase: i * 1.3
+      };
+      panels.push(panel);
+      scene.add(panel);
+    }
+
+    /* === Ambient particles === */
+    const dustGeo = new THREE.BufferGeometry();
+    const dustVerts = [];
+    for (let i = 0; i < 250; i++) {
+      dustVerts.push(
+        (Math.random() - 0.5) * 36,
+        Math.random() * 18,
+        (Math.random() - 0.5) * 36
+      );
+    }
+    dustGeo.setAttribute('position', new THREE.Float32BufferAttribute(dustVerts, 3));
+    const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+      color: 0x22d3ee, size: 0.05,
+      transparent: true, opacity: 0.55,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    scene.add(dust);
+
+    /* Mouse parallax */
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', e => {
+      mouseX = (e.clientX / innerWidth)  - 0.5;
+      mouseY = (e.clientY / innerHeight) - 0.5;
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = innerWidth/innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    /* Animate */
+    const clock = new THREE.Clock();
+    function animate() {
+      const t = clock.getElapsedTime();
+
+      // Bar heights — simplex-like noise via combined sin/cos
+      for (const b of bars) {
+        const h = 0.5 + Math.abs(
+          Math.sin(t * 0.6 + b.x * 0.45) * Math.cos(t * 0.4 + b.z * 0.55) +
+          Math.sin(t * 0.3 - b.z * 0.3) * 0.5
+        ) * 4;
+        b.mesh.scale.y = h;
+        b.mesh.position.y = h / 2 - 1; // base sits at y=-1 (floor level)
+      }
+
+      // Panels — orbit around the bar grid
+      panels.forEach(p => {
+        const u = p.userData;
+        const a = u.baseAngle + t * u.spinSpeed;
+        p.position.x = Math.cos(a) * u.radius;
+        p.position.z = Math.sin(a) * u.radius;
+        p.position.y = u.height + Math.sin(t * 0.5 + u.bobPhase) * 0.4;
+        p.lookAt(0, p.position.y, 0); // face the center
+      });
+
+      // Subtle scene tilt with mouse parallax
+      scene.rotation.y = Math.sin(t * 0.03) * 0.2 + mouseX * 0.3;
+      scene.rotation.x = Math.sin(t * 0.05) * 0.05 - mouseY * 0.15;
+
+      // Dust drift
+      dust.rotation.y += 0.0005;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    /* Recede after 1.5s + reveal cards */
+    setTimeout(() => {
+      canvas.classList.add('recede');
+      vignetteEl.classList.add('recede');
+    }, 1500);
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+        else entry.target.classList.remove('in-view');
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('[data-fx]').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        card.style.setProperty('--mx', `${x}%`);
+        card.style.setProperty('--my', `${y}%`);
+      });
+    });
+
+    setTimeout(() => {
+      document.querySelector('.cards').classList.add('ready');
+      document.querySelectorAll('[data-fx]').forEach(c => revealObserver.observe(c));
+    }, 1500);
+
+    /* ============================================================
+       Dashboard hover preview — small image hover opens full-size
+       overlay in the center of the screen (tooltip / lightbox).
+       ============================================================ */
+    const preview = document.createElement('div');
+    preview.className = 'img-preview-overlay';
+    preview.innerHTML = `
+      <img class="img-preview-img" alt="" />
+      <div class="img-preview-caption" id="img-preview-caption"></div>
+    `;
+    document.body.appendChild(preview);
+    const previewImg = preview.querySelector('.img-preview-img');
+    const previewCaption = preview.querySelector('#img-preview-caption');
+
+    document.querySelectorAll('.card .image-frame').forEach(frame => {
+      const img = frame.querySelector('img');
+      const titleEl = frame.closest('.card').querySelector('h3');
+      frame.addEventListener('mouseenter', () => {
+        previewImg.src = img.src;
+        previewImg.alt = img.alt || '';
+        previewCaption.textContent = titleEl ? titleEl.textContent.trim() : '';
+        preview.classList.add('show');
+      });
+      frame.addEventListener('mouseleave', () => {
+        preview.classList.remove('show');
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Python EDA projects by Ozan M." />
+  <meta name="author" content="Ozan M." />
+  <title>Python Projects — Ozan M.</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XL6YG0LSV2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XL6YG0LSV2');
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #07070a;
+      --bg-soft: #0d0d12;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-2: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f4f5;
+      --text-dim: #a1a1aa;
+      --text-mute: #71717a;
+      --violet: #3b82f6;
+      --indigo: #0ea5e9;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --grad-1: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 50%, #22d3ee 100%);
+
+      /* VSCode-ish syntax colors */
+      --syn-kw:   #569cd6;
+      --syn-str:  #ce9178;
+      --syn-cm:   #6a9955;
+      --syn-num:  #b5cea8;
+      --syn-fn:   #dcdcaa;
+      --syn-var:  #9cdcfe;
+      --syn-op:   #d4d4d4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); }
+    body {
+      background: transparent;
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== VSCode editor background ===== */
+    .vscode-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+      padding: 60px 80px;
+      opacity: 0.95;
+      transition: opacity 1.8s cubic-bezier(.2,.8,.2,1);
+    }
+    .vscode-bg.recede { opacity: 0.22; }
+
+    .vscode-window {
+      width: 100%; max-width: 1100px;
+      height: calc(100vh - 140px);
+      max-height: 720px;
+      background: rgba(30, 30, 30, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      display: flex; flex-direction: column;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+    .vscode-titlebar {
+      display: flex; align-items: center;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      gap: 12px;
+    }
+    .vscode-dots { display: inline-flex; gap: 7px; }
+    .vscode-dots span {
+      width: 11px; height: 11px; border-radius: 50%;
+    }
+    .vscode-dots span:nth-child(1) { background: #ff5f57; }
+    .vscode-dots span:nth-child(2) { background: #febc2e; }
+    .vscode-dots span:nth-child(3) { background: #28c840; }
+    .vscode-tab {
+      padding: 4px 14px;
+      background: #1e1e1e;
+      color: #cccccc;
+      font-size: 11.5px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .vscode-tab::before {
+      content: ""; width: 7px; height: 7px;
+      border-radius: 50%; background: #569cd6;
+    }
+    .vscode-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      overflow: hidden;
+      background: #1e1e1e;
+    }
+    .vscode-gutter {
+      padding: 14px 8px 14px 0;
+      text-align: right;
+      color: #858585;
+      line-height: 1.55;
+      user-select: none;
+      font-size: 12px;
+    }
+    .vscode-gutter div { padding-right: 8px; }
+    .vscode-pane {
+      padding: 14px 18px 14px 6px;
+      overflow: hidden;
+      color: #d4d4d4;
+      line-height: 1.55;
+      position: relative;
+      white-space: pre;
+    }
+    .vscode-pane .caret {
+      display: inline-block;
+      width: 7px; height: 14px;
+      background: #aeafad;
+      vertical-align: text-bottom;
+      animation: caret-blink 1s steps(1) infinite;
+      margin-left: 1px;
+    }
+    @keyframes caret-blink { 50% { opacity: 0; } }
+
+    /* Syntax colors */
+    .vscode-pane .kw  { color: var(--syn-kw);  }
+    .vscode-pane .str { color: var(--syn-str); }
+    .vscode-pane .cm  { color: var(--syn-cm); font-style: italic; }
+    .vscode-pane .num { color: var(--syn-num); }
+    .vscode-pane .fn  { color: var(--syn-fn); }
+    .vscode-pane .op  { color: var(--syn-op); }
+    .vscode-pane .builtin { color: #4ec9b0; }
+
+    /* Vignette so cards remain readable over the editor */
+    .vignette {
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%,
+                                  rgba(7,7,10,0.4) 0%,
+                                  rgba(7,7,10,0.7) 100%);
+      z-index: 0; pointer-events: none;
+      transition: background 1.8s ease;
+    }
+    .vignette.recede {
+      background: radial-gradient(ellipse 90% 80% at 50% 50%,
+                                  rgba(7,7,10,0.82) 0%,
+                                  rgba(7,7,10,0.65) 50%,
+                                  rgba(7,7,10,0.4) 100%);
+    }
+
+    .nav, .hero, .cards, .page-footer { position: relative; z-index: 1; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 7, 10, 0.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1320px; margin: 0 auto;
+      padding: 18px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em;
+      background: var(--grad-1); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; gap: 26px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500; color: var(--text-dim);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--text); position: relative; }
+    .nav-links a.active::after {
+      content: ""; position: absolute;
+      left: 0; right: 0; bottom: -6px; height: 2px;
+      background: var(--grad-1); border-radius: 2px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      margin-left: 6px;
+    }
+    .lang-btn {
+      background: transparent; border: none;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-btn.active { background: var(--text); color: var(--bg); }
+    .lang-btn:not(.active):hover { color: var(--text); }
+
+    .hero {
+      max-width: 1200px; margin: 0 auto;
+      padding: 56px 32px 32px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800; letter-spacing: -0.035em; line-height: 1.05;
+    }
+    .hero h1 .accent {
+      background: var(--grad-1); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .cards {
+      max-width: 1200px; margin: 0 auto;
+      padding: 40px 32px 80px;
+      display: flex; flex-direction: column; gap: 32px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.2s cubic-bezier(.2,.8,.2,1),
+                  transform 1.2s cubic-bezier(.2,.8,.2,1);
+    }
+    .cards.ready { opacity: 1; transform: translateY(0); }
+    .card-wrap { position: relative; }
+    .card {
+      position: relative;
+      padding: 32px;
+      border-radius: 24px;
+      background: rgba(13, 13, 18, 0.78);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: center;
+      overflow: hidden;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; border-radius: 24px;
+      background: radial-gradient(600px circle at var(--mx,50%) var(--my,50%),
+        rgba(59,130,246,0.18), transparent 40%);
+      opacity: 0; transition: opacity 0.4s;
+      pointer-events: none; z-index: 1;
+    }
+    .card:hover::before { opacity: 1; }
+    .card:hover {
+      border-color: rgba(59,130,246,0.3);
+      box-shadow: 0 30px 60px -25px rgba(59,130,246,0.4);
+    }
+    .card::after {
+      content: ""; position: absolute;
+      top: 0; left: 0; height: 2px; width: 0;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+      z-index: 2;
+    }
+    .card.in-view::after { width: 100%; }
+
+    .image-frame {
+      position: relative;
+      width: 100%; aspect-ratio: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      z-index: 2;
+    }
+    .image-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.6s cubic-bezier(.2, .8, .2, 1);
+    }
+    .card:hover .image-frame img { transform: scale(1.08); }
+
+    .content { position: relative; z-index: 2; }
+    .card h3 {
+      font-size: 1.5rem; font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .card h3 .underline { position: relative; display: inline-block; }
+    .card h3 .underline::after {
+      content: ""; position: absolute;
+      left: 0; bottom: -4px; height: 2px; width: 100%;
+      background: var(--violet);
+      transform-origin: left; transform: scaleX(0);
+      transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+    }
+    .card:hover h3 .underline::after { transform: scaleX(1); }
+    .card p {
+      color: var(--text-dim); line-height: 1.65;
+      font-size: 0.94rem;
+      margin-bottom: 0;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tag {
+      padding: 4px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: var(--text-dim);
+    }
+
+    .card .reveal-item {
+      opacity: 0;
+      transform: translateY(30px);
+      filter: blur(8px);
+      transition: opacity 0.8s cubic-bezier(.2,.8,.2,1),
+                  transform 0.8s cubic-bezier(.2,.8,.2,1),
+                  filter 0.8s ease;
+    }
+    .card.in-view .reveal-item {
+      opacity: 1; transform: translateY(0); filter: blur(0);
+    }
+    .card.in-view .reveal-item:nth-child(1) { transition-delay: 0s; }
+    .card.in-view .reveal-item:nth-child(2) { transition-delay: 0.12s; }
+    .card.in-view .reveal-item:nth-child(3) { transition-delay: 0.24s; }
+    .card.in-view .reveal-item:nth-child(4) { transition-delay: 0.36s; }
+
+    @media (max-width: 768px) {
+      .card { grid-template-columns: 1fr; padding: 24px; }
+      .image-frame { max-width: 280px; margin: 0 auto; }
+      .vscode-bg { padding: 30px 20px; }
+      .vscode-window { font-size: 11px; }
+    }
+
+    .page-footer {
+      max-width: 1320px; margin: 0 auto;
+      padding: 30px 32px 50px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+      color: var(--text-mute); font-size: 0.82rem;
+    }
+    .page-footer .footer-links { display: flex; gap: 18px; }
+    .page-footer .footer-links a:hover { color: var(--text); }
+
+    /* ===== Mobile responsiveness (≤ 768px) ===== */
+    @media (max-width: 768px) {
+      .nav-inner {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 16px;
+      }
+      .nav-links {
+        width: 100%;
+        gap: 16px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 2px;
+        justify-content: flex-start;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { white-space: nowrap; flex-shrink: 0; }
+      .lang-switch { flex-shrink: 0; }
+      .brand { font-size: 0.95rem; }
+      .hero { padding: 36px 20px 16px !important; }
+      .cards, .explore, main.contact, main.cv, .page-main {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+      }
+      .page-footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        padding: 22px 18px 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- VSCode-style editor background with live typing -->
+  <div class="vscode-bg" aria-hidden="true">
+    <div class="vscode-window">
+      <div class="vscode-titlebar">
+        <div class="vscode-dots"><span></span><span></span><span></span></div>
+        <div class="vscode-tab" id="vscode-tab">analysis.py</div>
+      </div>
+      <div class="vscode-body">
+        <div class="vscode-gutter" id="vscode-gutter"></div>
+        <div class="vscode-pane" id="vscode-pane"></div>
+      </div>
+    </div>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">Ozan M. · Data Scientist</a>
+      <div class="nav-links">
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="/resume/" data-i18n="nav.resume">Resume</a>
+        <a href="/ml/" data-i18n="nav.ml">ML</a>
+        <a href="/power-bi/" data-i18n="nav.powerbi">Power BI</a>
+        <a href="/python/" class="active" data-i18n="nav.python">Python</a>
+        <a href="/computer-vision/" data-i18n="nav.cnn">CNN</a>
+        <a href="/nlp/" data-i18n="nav.nlp">NLP</a>
+        <a href="/live/" data-i18n="nav.live">Live</a>
+        <a href="/contact/" data-i18n="nav.contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="tr" type="button">TR</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1><span data-i18n="py.title.pre">Python</span> <span class="accent" data-i18n="py.title.accent">Projects</span></h1>
+  </section>
+
+  <section class="cards">
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/car.png" alt="Car Performance" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Pandas</span><span class="tag">EDA</span><span class="tag">Visualization</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.car.title">Araba Performansı &amp; Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.car.desc">Lüks markaların satış fiyatları, hız ve performans verileri karşılaştırıldı. Analizler görsellerle desteklendi.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/stroke.png" alt="Stroke" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">EDA</span><span class="tag">Healthcare</span><span class="tag">Missing Values</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.stroke.title">İnme Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.stroke.desc">İnme veri setinin ayrıntılı EDA'sı: eksik değer mimarisi, değişken türleri, yaş/cinsiyet/tıbbi geçmiş etkileşimleri.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/laptop.png" alt="Laptop Price" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Price Modeling</span><span class="tag">Encoding</span><span class="tag">Outliers</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.laptop.title">Dizüstü Bilgisayar Fiyat Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.laptop.desc">Fiyat etkenleri (RAM, CPU, SSD, çözünürlük) görselleştirildi. Aykırı değerler kaldırıldı, kategorik değerler kodlandı.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/bike.png" alt="Bike Sharing" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Time-Series</span><span class="tag">Heatmap</span><span class="tag">Weather</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.bike.title">Bisiklet Paylaşımı Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.bike.desc">Talep, hava durumu, sıcaklık, nem. Saatlik kullanım ısı haritaları, zamansal özellikler ve korelasyonlar.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/diabets.png" alt="Diabetes" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Healthcare</span><span class="tag">BMI</span><span class="tag">Distribution</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.diabet.title">Diyabet Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.diabet.desc">Glikoz, insülin, BMI ve yaşın etkisi. Eksik değer kontrolleri, dağılımlar ve hedef bazlı karşılaştırmalar.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/sleep.png" alt="Sleep Health" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Health</span><span class="tag">Correlation</span><span class="tag">Risk</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.sleep.title">Uyku Sağlığı Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.sleep.desc">Uyku düzenleri metabolik, bağışıklık ve ruh sağlığına karşı. Temizlenmiş veriler, korelasyon ağları, kronik risk görselleri.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/netflix.png" alt="Netflix Trends" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Streaming</span><span class="tag">User Behavior</span><span class="tag">Trends</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.netflix.title">Netflix Trend Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.netflix.desc">Kullanıcı demografisi, saatlik yoğunluk, içerik tercihleri; hepsi öneri içgörülerini besler.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/student.png" alt="Student Performance" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Education</span><span class="tag">Cross-tab</span><span class="tag">Predictors</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.student.title">Öğrenci Performans Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.student.desc">Sınav sonuçları çalışma alışkanlıkları, aile desteği, okul ortamı ile çapraz tablo halinde değerlendirildi. Öngörücü faktörler aydınlatıldı.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/market.png" alt="Supermarket" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Retail</span><span class="tag">Seasonality</span><span class="tag">Revenue</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.market.title">Süpermarket Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.market.desc">Ürüne, mevsimselliğe, bölgeye göre gelir. Kampanya artışı ve stok rehberliği türetilmiştir.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/medical.png" alt="Health Spending" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Regression</span><span class="tag">BMI</span><span class="tag">Insurance</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.health.title">Sağlık Harcamaları Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.health.desc">Yaş, vücut kitle indeksi, sigorta ve kronik hastalıkların maliyet etkileri. Dağıtım araştırması ve regresyon sonuçları.</p>
+      </div>
+    </div></div>
+
+    <div class="card-wrap"><div class="card" data-fx>
+      <div class="image-frame reveal-item"><img src="/img/emlak.png" alt="Real Estate" /></div>
+      <div class="content">
+        <div class="tags reveal-item"><span class="tag">Real Estate</span><span class="tag">Time Series</span><span class="tag">Regional</span></div>
+        <h3 class="reveal-item"><span class="underline" data-i18n="py.estate.title">Gayrimenkul Analizi</span></h3>
+        <p class="reveal-item" data-i18n="py.estate.desc">2001-2022 verileri temizlendi → fiyat eğilimleri, ekonomik şoklar, bölgesel modeller. Konut piyasasının görsel anlatımı.</p>
+      </div>
+    </div></div>
+
+  </section>
+
+  <footer class="page-footer">
+    <div data-i18n="footer.copy">© Ozan M. · Portfolio</div>
+    <div class="footer-links">
+      <a href="/contact/" data-i18n="footer.contact">Contact</a>
+      <a href="/resume/" data-i18n="footer.resume">Resume</a>
+      <a href="/ml/" data-i18n="footer.projects">Projects</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      tr: {
+        'nav.home':'Ana Sayfa','nav.resume':'Özgeçmiş','nav.ml':'ML',
+        'nav.powerbi':'Power BI','nav.python':'Python','nav.cnn':'CNN',
+        'nav.nlp':'NLP','nav.live':'Canlı','nav.contact':'İletişim',
+
+        'py.title.pre': 'Python',
+        'py.title.accent': 'Projeleri',
+
+        'py.car.title': 'Araba Performansı & Analizi',
+        'py.car.desc': 'Lüks markaların satış fiyatları, hız ve performans verileri karşılaştırıldı. Analizler görsellerle desteklendi.',
+        'py.stroke.title': 'İnme Analizi',
+        'py.stroke.desc': "İnme veri setinin ayrıntılı EDA'sı: eksik değer mimarisi, değişken türleri, yaş/cinsiyet/tıbbi geçmiş etkileşimleri.",
+        'py.laptop.title': 'Dizüstü Bilgisayar Fiyat Analizi',
+        'py.laptop.desc': 'Fiyat etkenleri (RAM, CPU, SSD, çözünürlük) görselleştirildi. Aykırı değerler kaldırıldı, kategorik değerler kodlandı.',
+        'py.bike.title': 'Bisiklet Paylaşımı Analizi',
+        'py.bike.desc': 'Talep, hava durumu, sıcaklık, nem. Saatlik kullanım ısı haritaları, zamansal özellikler ve korelasyonlar.',
+        'py.diabet.title': 'Diyabet Analizi',
+        'py.diabet.desc': 'Glikoz, insülin, BMI ve yaşın etkisi. Eksik değer kontrolleri, dağılımlar ve hedef bazlı karşılaştırmalar.',
+        'py.sleep.title': 'Uyku Sağlığı Analizi',
+        'py.sleep.desc': 'Uyku düzenleri metabolik, bağışıklık ve ruh sağlığına karşı. Temizlenmiş veriler, korelasyon ağları, kronik risk görselleri.',
+        'py.netflix.title': 'Netflix Trend Analizi',
+        'py.netflix.desc': 'Kullanıcı demografisi, saatlik yoğunluk, içerik tercihleri; hepsi öneri içgörülerini besler.',
+        'py.student.title': 'Öğrenci Performans Analizi',
+        'py.student.desc': 'Sınav sonuçları çalışma alışkanlıkları, aile desteği, okul ortamı ile çapraz tablo halinde değerlendirildi.',
+        'py.market.title': 'Süpermarket Analizi',
+        'py.market.desc': 'Ürüne, mevsimselliğe, bölgeye göre gelir. Kampanya artışı ve stok rehberliği türetildi.',
+        'py.health.title': 'Sağlık Harcamaları Analizi',
+        'py.health.desc': 'Yaş, BMI, sigorta ve kronik hastalıkların maliyet etkileri. Dağılım araştırması ve regresyon sonuçları.',
+        'py.estate.title': 'Gayrimenkul Analizi',
+        'py.estate.desc': '2001-2022 verileri temizlendi → fiyat eğilimleri, ekonomik şoklar, bölgesel modeller.',
+
+        'footer.copy':'© Ozan M. · Portfolyo','footer.contact':'İletişim','footer.resume':'Özgeçmiş','footer.projects':'Projeler'
+      },
+      en: {
+        'nav.home':'Home','nav.resume':'Resume','nav.ml':'ML',
+        'nav.powerbi':'Power BI','nav.python':'Python','nav.cnn':'CNN',
+        'nav.nlp':'NLP','nav.live':'Live','nav.contact':'Contact',
+
+        'py.title.pre': 'Python',
+        'py.title.accent': 'Projects',
+
+        'py.car.title': 'Car Performance & Analysis',
+        'py.car.desc': 'Luxury brand sales prices, speed and performance compared. Findings supported by visualisations.',
+        'py.stroke.title': 'Stroke Analysis',
+        'py.stroke.desc': 'Detailed EDA on stroke dataset: missing-value architecture, variable types, age/gender/medical history interactions.',
+        'py.laptop.title': 'Laptop Price Analysis',
+        'py.laptop.desc': 'Price drivers (RAM, CPU, SSD, resolution) visualised. Outliers removed, categorical features encoded.',
+        'py.bike.title': 'Bike Sharing Analysis',
+        'py.bike.desc': 'Demand, weather, temperature, humidity. Hourly usage heatmaps, temporal features and correlations.',
+        'py.diabet.title': 'Diabetes Analysis',
+        'py.diabet.desc': 'Glucose, insulin, BMI and age effects. Missing-value checks, distributions and target-based comparisons.',
+        'py.sleep.title': 'Sleep Health Analysis',
+        'py.sleep.desc': 'Sleep patterns vs metabolic, immune and mental health. Cleaned data, correlation networks, chronic risk visuals.',
+        'py.netflix.title': 'Netflix Trend Analysis',
+        'py.netflix.desc': 'User demographics, hourly intensity, content preferences — all feeding recommendation insights.',
+        'py.student.title': 'Student Performance Analysis',
+        'py.student.desc': 'Exam outcomes cross-tabbed with study habits, family support, school environment.',
+        'py.market.title': 'Supermarket Analysis',
+        'py.market.desc': 'Revenue by product, seasonality and region. Campaign lift and inventory guidance derived.',
+        'py.health.title': 'Health Spending Analysis',
+        'py.health.desc': 'Cost effects of age, BMI, insurance and chronic disease. Distribution exploration and regression results.',
+        'py.estate.title': 'Real Estate Analysis',
+        'py.estate.desc': '2001-2022 data cleaned → price trends, economic shocks, regional patterns.',
+
+        'footer.copy':'© Ozan M. · Portfolio','footer.contact':'Contact','footer.resume':'Resume','footer.projects':'Projects'
+      }
+    };
+
+    function applyLang(lang) {
+      if (!i18n[lang]) lang = 'tr';
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n'); const v = i18n[lang][k];
+        if (v !== undefined) el.textContent = v;
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+    }
+    applyLang(localStorage.getItem('lang') || 'tr');
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.addEventListener('click', () => applyLang(b.dataset.lang));
+    });
+
+    /* ============================================================
+       VSCODE-STYLE LIVE TYPING — cycles through two Python snippets
+       (1) Data preprocessing with pandas
+       (2) Visualization with matplotlib + seaborn
+       Realistic typewriter speed with syntax highlighting.
+       ============================================================ */
+    const SNIPPETS = [
+      {
+        tab: 'preprocess.py',
+        code: `import pandas as pd
+import numpy as np
+
+# Load the sales dataset
+df = pd.read_csv("sales.csv")
+print(df.head())
+
+# Inspect missing values
+missing = df.isnull().sum()
+print(missing[missing > 0])
+
+# Clean missing data
+df["price"].fillna(df["price"].median(), inplace=True)
+df.dropna(subset=["customer_id"], inplace=True)
+
+# Feature engineering
+df["date"] = pd.to_datetime(df["date"])
+df["month"] = df["date"].dt.month
+df["weekday"] = df["date"].dt.dayofweek
+df["is_weekend"] = df["weekday"].isin([5, 6]).astype(int)
+
+# One-hot encode categoricals
+df = pd.get_dummies(df, columns=["category", "region"])
+
+print(f"Shape after cleaning: {df.shape}")
+df.to_parquet("sales_clean.parquet")`
+      },
+      {
+        tab: 'visualize.py',
+        code: `import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_style("darkgrid")
+sns.set_palette("crest")
+
+# Load cleaned data
+df = pd.read_parquet("sales_clean.parquet")
+
+fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+
+# Price distribution
+sns.histplot(df["price"], kde=True, ax=axes[0, 0], bins=40)
+axes[0, 0].set_title("Price Distribution")
+
+# Sales by weekday
+sns.boxplot(x="weekday", y="price", data=df, ax=axes[0, 1])
+axes[0, 1].set_title("Price by Weekday")
+
+# Monthly revenue trend
+monthly = df.groupby("month")["price"].sum().reset_index()
+sns.lineplot(x="month", y="price", data=monthly, ax=axes[1, 0], marker="o")
+axes[1, 0].set_title("Monthly Revenue Trend")
+
+# Correlation heatmap
+corr = df.select_dtypes("number").corr()
+sns.heatmap(corr, annot=True, cmap="coolwarm", ax=axes[1, 1])
+axes[1, 1].set_title("Feature Correlation")
+
+plt.tight_layout()
+plt.savefig("eda_report.png", dpi=120)
+plt.show()`
+      }
+    ];
+
+    const KEYWORDS = new Set([
+      'import','from','def','class','return','if','else','elif','for','while',
+      'in','is','not','and','or','with','as','None','True','False','lambda',
+      'try','except','finally','pass','break','continue','self','yield','async','await','raise','print'
+    ]);
+    const BUILTINS = new Set(['pd','np','plt','sns','df','fig','axes']);
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
+    }
+
+    function highlight(code) {
+      // Process line by line for proper comment handling
+      return code.split('\n').map(line => {
+        // Pure comment line
+        const trimmed = line.trimStart();
+        if (trimmed.startsWith('#')) {
+          return '<span class="cm">' + escapeHtml(line) + '</span>';
+        }
+        // Split into code part and trailing comment
+        let codePart = line, commentPart = '';
+        const hashIdx = findUnquotedHash(line);
+        if (hashIdx !== -1) {
+          codePart = line.slice(0, hashIdx);
+          commentPart = '<span class="cm">' + escapeHtml(line.slice(hashIdx)) + '</span>';
+        }
+        let out = escapeHtml(codePart);
+
+        // Strings (double + single + triple) — handled with placeholders to avoid double-wrap
+        const stringStash = [];
+        out = out.replace(/(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;|"[^"]*"|'[^']*')/g, (m) => {
+          stringStash.push(m);
+          return 'S' + (stringStash.length - 1) + '';
+        });
+
+        // Numbers
+        out = out.replace(/\b(\d+\.\d+|\d+)\b/g, '<span class="num">$1</span>');
+
+        // f-string prefix etc. (none for now, kept simple)
+
+        // Keywords
+        out = out.replace(/\b([A-Za-z_][A-Za-z0-9_]*)\b/g, (m, w) => {
+          if (KEYWORDS.has(w)) return '<span class="kw">' + w + '</span>';
+          if (BUILTINS.has(w)) return '<span class="builtin">' + w + '</span>';
+          return w;
+        });
+
+        // Function calls — wrap any word that is followed by '('
+        out = out.replace(/([A-Za-z_][A-Za-z0-9_]*)(?=\()/g, (m, w) => {
+          // skip if already inside a span (kw, builtin)
+          if (/class="kw"|class="builtin"|class="num"/.test(arguments[arguments.length - 1]?.slice?.(0, arguments[arguments.length - 2]))) return m;
+          return '<span class="fn">' + w + '</span>';
+        });
+
+        // Restore strings
+        out = out.replace(/S(\d+)/g, (_, i) => '<span class="str">' + stringStash[+i] + '</span>');
+
+        return out + commentPart;
+      }).join('\n');
+    }
+    function findUnquotedHash(line) {
+      let inS = false, inD = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === "'" && !inD) inS = !inS;
+        else if (c === '"' && !inS) inD = !inD;
+        else if (c === '#' && !inS && !inD) return i;
+      }
+      return -1;
+    }
+
+    const pane = document.getElementById('vscode-pane');
+    const gutter = document.getElementById('vscode-gutter');
+    const tabEl = document.getElementById('vscode-tab');
+
+    let snippetIdx = 0;
+    let typed = '';
+    let charIdx = 0;
+
+    function renderGutter(lineCount) {
+      let s = '';
+      for (let i = 1; i <= lineCount; i++) s += `<div>${i}</div>`;
+      gutter.innerHTML = s;
+    }
+
+    function renderPane() {
+      const html = highlight(typed);
+      pane.innerHTML = html + '<span class="caret"></span>';
+      const lineCount = typed.split('\n').length;
+      renderGutter(Math.max(lineCount, 24));
+    }
+
+    function typeStep() {
+      const snippet = SNIPPETS[snippetIdx].code;
+      if (charIdx < snippet.length) {
+        // Type 2-3 chars per tick for a much faster "live coding" feel
+        const burst = 2 + Math.floor(Math.random() * 2);
+        for (let k = 0; k < burst && charIdx < snippet.length; k++) {
+          typed += snippet[charIdx];
+          charIdx++;
+        }
+        renderPane();
+        const last = snippet[charIdx - 1];
+        let delay;
+        if (last === '\n') delay = 28 + Math.random() * 24;
+        else if (last === ' ') delay = 6 + Math.random() * 6;
+        else delay = 8 + Math.random() * 10;
+        setTimeout(typeStep, delay);
+      } else {
+        // Pause, then clear and start next snippet
+        setTimeout(() => {
+          snippetIdx = (snippetIdx + 1) % SNIPPETS.length;
+          tabEl.textContent = SNIPPETS[snippetIdx].tab;
+          typed = '';
+          charIdx = 0;
+          renderPane();
+          typeStep();
+        }, 2500);
+      }
+    }
+
+    tabEl.textContent = SNIPPETS[0].tab;
+    renderPane();
+    setTimeout(typeStep, 600);
+
+    /* Recede 5s after load so the live-coding effect can be enjoyed */
+    setTimeout(() => {
+      document.querySelector('.vscode-bg').classList.add('recede');
+      document.querySelector('.vignette').classList.add('recede');
+    }, 5000);
+
+    /* Cards reveal */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+        else entry.target.classList.remove('in-view');
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('[data-fx]').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        card.style.setProperty('--mx', `${x}%`);
+        card.style.setProperty('--my', `${y}%`);
+      });
+    });
+
+    setTimeout(() => {
+      document.querySelector('.cards').classList.add('ready');
+      document.querySelectorAll('[data-fx]').forEach(c => revealObserver.observe(c));
+    }, 5000);
+  </script>
+
+</body>
+</html>

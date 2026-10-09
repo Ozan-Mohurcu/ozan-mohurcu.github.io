@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,7 +16,7 @@
     gtag('config', 'G-XL6YG0LSV2');
   </script>
 
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -330,7 +330,7 @@
       position: absolute; inset: 0;
       border-radius: 50%;
       background: conic-gradient(from 0deg,
-        var(--violet), var(--cyan), var(--pink), var(--emerald), var(--violet));
+        #f0a10a, #ffd75e, #ff9500, #ffe082, #f0a10a);
       z-index: -2;
       animation: spin-ring 6s linear infinite;
     }
@@ -397,6 +397,53 @@
     }
     .btn-primary:hover svg, .btn-ghost:hover svg { transform: translateX(3px); }
 
+
+    /* === Kaggle / competition proof strip === */
+    .proof-row {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin: -6px 0 22px;
+    }
+    .proof {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px 6px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 161, 10, 0.28);
+      background: rgba(240, 161, 10, 0.07);
+      color: var(--text-dim);
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s;
+    }
+    a.proof:hover {
+      color: var(--text);
+      border-color: rgba(240, 161, 10, 0.7);
+      background: rgba(240, 161, 10, 0.14);
+      transform: translateY(-2px);
+    }
+    .proof .hex {
+      width: 11px; height: 12px;
+      background: linear-gradient(135deg, #ffd75e, #f0a10a);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      flex: none;
+    }
+    .proof .hex.gold   { background: linear-gradient(135deg, #ffd75e, #e6a100); }
+    .proof .hex.silver { background: linear-gradient(135deg, #e8edf3, #9aa7b5); }
+    .proof .hex.bronze { background: linear-gradient(135deg, #e3b183, #a9682f); }
+    .proof.medals {
+      gap: 5px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .proof.medals .hex + .hex { margin-left: 5px; }
+    .proof.gm {
+      color: #ffd75e;
+      border-color: rgba(240, 161, 10, 0.55);
+      background: rgba(240, 161, 10, 0.13);
+      font-weight: 600;
+    }
+    @media (max-width: 1100px) { .proof-row { justify-content: center; } }
+
     /* === RIGHT: photo with rotating conic ring === */
     .hero-photo {
       display: flex; justify-content: center; align-items: center;
@@ -410,7 +457,7 @@
       width: 100%; height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid rgba(255,255,255,0.12);
+      border: 3px solid rgba(255, 199, 64, 0.35);
       z-index: 2;
       transition: transform 0.5s cubic-bezier(.2, .8, .2, 1),
                   box-shadow 0.5s ease;
@@ -418,14 +465,14 @@
     }
     .photo-wrap:hover img {
       transform: scale(1.08);
-      box-shadow: 0 20px 50px rgba(59, 130, 246, 0.45);
+      box-shadow: 0 20px 50px rgba(240, 161, 10, 0.5);
     }
     .photo-wrap::before {
       content: "";
       position: absolute; inset: -10px;
       border-radius: 50%;
       background: conic-gradient(from 0deg,
-        var(--violet), var(--cyan), var(--pink), var(--emerald), var(--violet));
+        #f0a10a, #ffd75e, #ff9500, #ffe082, #f0a10a);
       z-index: 1;
       animation: spin-ring 7s linear infinite;
       filter: blur(2px);
@@ -436,7 +483,7 @@
       position: absolute; inset: -28px;
       border-radius: 50%;
       background: conic-gradient(from 180deg,
-        rgba(139,92,246,0.4), rgba(34,211,238,0.4), rgba(236,72,153,0.4), rgba(139,92,246,0.4));
+        rgba(240,161,10,0.45), rgba(255,215,94,0.45), rgba(255,149,0,0.45), rgba(240,161,10,0.45));
       z-index: 0;
       animation: spin-ring 14s linear infinite reverse;
       filter: blur(28px);
@@ -730,17 +777,17 @@
 
   <nav class="nav">
     <div class="nav-inner">
-      <a class="brand" href="index.html">Ozan M. · Data Scientist</a>
+      <a class="brand" href="/">Ozan M. · Data Scientist</a>
       <div class="nav-links">
-        <a href="index.html" class="active" data-i18n="nav.home">Home</a>
-        <a href="resume.html" data-i18n="nav.resume">Resume</a>
-        <a href="ML Projects.html" data-i18n="nav.ml">ML</a>
-        <a href="Power BI Projects.html" data-i18n="nav.powerbi">Power BI</a>
-        <a href="Python.html" data-i18n="nav.python">Python</a>
-        <a href="ComputerVision.html" data-i18n="nav.cnn">CNN</a>
-        <a href="NLP.html" data-i18n="nav.nlp">NLP</a>
-        <a href="LiveProjects.html" data-i18n="nav.live">Live</a>
-        <a href="contact.html" data-i18n="nav.contact">Contact</a>
+        <a href="/" class="active" data-i18n="nav.home">Home</a>
+        <a href="/resume/" data-i18n="nav.resume">Resume</a>
+        <a href="/ml/" data-i18n="nav.ml">ML</a>
+        <a href="/power-bi/" data-i18n="nav.powerbi">Power BI</a>
+        <a href="/python/" data-i18n="nav.python">Python</a>
+        <a href="/computer-vision/" data-i18n="nav.cnn">CNN</a>
+        <a href="/nlp/" data-i18n="nav.nlp">NLP</a>
+        <a href="/live/" data-i18n="nav.live">Live</a>
+        <a href="/contact/" data-i18n="nav.contact">Contact</a>
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn" data-lang="tr" type="button">TR</button>
           <button class="lang-btn" data-lang="en" type="button">EN</button>
@@ -758,14 +805,14 @@
           <span data-i18n="explore.label">Projects</span>
         </div>
         <nav class="list-nav">
-          <a href="ML Projects.html"><span class="arrow">→</span><span data-i18n="list.ml">Machine Learning</span></a>
-          <a href="Power BI Projects.html"><span class="arrow">→</span><span data-i18n="list.powerbi">Power BI</span></a>
-          <a href="Python.html"><span class="arrow">→</span><span data-i18n="list.python">Python</span></a>
-          <a href="ComputerVision.html"><span class="arrow">→</span><span data-i18n="list.cnn">Computer Vision</span></a>
-          <a href="NLP.html"><span class="arrow">→</span><span data-i18n="list.nlp">NLP</span></a>
-          <a href="LiveProjects.html"><span class="arrow">→</span><span data-i18n="list.live">Live Projects</span></a>
-          <a href="resume.html"><span class="arrow">→</span><span data-i18n="list.resume">Resume</span></a>
-          <a href="contact.html"><span class="arrow">→</span><span data-i18n="list.contact">Contact</span></a>
+          <a href="/ml/"><span class="arrow">→</span><span data-i18n="list.ml">Machine Learning</span></a>
+          <a href="/power-bi/"><span class="arrow">→</span><span data-i18n="list.powerbi">Power BI</span></a>
+          <a href="/python/"><span class="arrow">→</span><span data-i18n="list.python">Python</span></a>
+          <a href="/computer-vision/"><span class="arrow">→</span><span data-i18n="list.cnn">Computer Vision</span></a>
+          <a href="/nlp/"><span class="arrow">→</span><span data-i18n="list.nlp">NLP</span></a>
+          <a href="/live/"><span class="arrow">→</span><span data-i18n="list.live">Live Projects</span></a>
+          <a href="/resume/"><span class="arrow">→</span><span data-i18n="list.resume">Resume</span></a>
+          <a href="/contact/"><span class="arrow">→</span><span data-i18n="list.contact">Contact</span></a>
         </nav>
       </aside>
 
@@ -778,10 +825,28 @@
         <h1 class="hero-title" data-i18n-html="hero.title">Transform Data into <span class="accent">AI Intelligence</span></h1>
         <div class="hi-tag" data-i18n-html="hi.tag">Hi, I'm <strong>Ozan</strong></div>
         <p class="bio" data-i18n="hero.bio">
-          Verinin gücüyle iş kararlarını dönüştüren bir Data Scientist ve ML Engineer'ım.
-          Makine öğrenmesi, derin öğrenme, computer vision ve tahminsel analitik üzerine çalışıyorum.
-          İNG HUB Datathon'da Top 8, Haier Europe Datathon'da Top 4 derecesi.
+          Makine öğrenmesi ve yapay zekâyı ölçülebilir iş sonuçlarına dönüştürüyorum: talep tahmini, müşteri analitiği, görüntü işleme ve karar destek sistemleri. Kaggle Grandmaster · Competition Master. İNG HUB Datathon Top 8, Haier Europe Datathon Top 4.
         </p>
+
+
+        <div class="proof-row">
+          <a class="proof gm" href="https://www.kaggle.com/analyticaobscura" target="_blank" rel="noopener">
+            <span class="hex"></span><span data-i18n="proof.gm">Kaggle Grandmaster</span>
+          </a>
+          <a class="proof" href="https://www.kaggle.com/analyticaobscura" target="_blank" rel="noopener">
+            <span class="hex"></span><span data-i18n="proof.cm">Competition Master</span>
+          </a>
+          <span class="proof medals">
+            <span class="hex gold"></span>1
+            <span class="hex silver"></span>5
+            <span class="hex bronze"></span>2
+          </span>
+          <a class="proof" href="/computer-vision/">
+            <span class="hex gold"></span><span data-i18n="proof.vesuvius">Vesuvius Challenge — 1/1391</span>
+          </a>
+          <span class="proof"><span class="hex"></span><span data-i18n="proof.ing">İNG HUB Datathon — Top 8</span></span>
+          <span class="proof"><span class="hex"></span><span data-i18n="proof.haier">Haier Europe Datathon — Top 4</span></span>
+        </div>
 
         <div class="social-row">
           <a href="https://github.com/Ozan-Mohurcu" target="_blank" title="GitHub" aria-label="GitHub">
@@ -796,11 +861,11 @@
         </div>
 
         <div class="hero-ctas">
-          <a class="btn-primary" href="ML Projects.html">
+          <a class="btn-primary" href="/ml/">
             <span data-i18n="hero.cta.work">View ML Work</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn-ghost" href="contact.html">
+          <a class="btn-ghost" href="/contact/">
             <span data-i18n="hero.cta.contact">Get in Touch</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -810,7 +875,7 @@
       <!-- RIGHT: profile photo with rotating ring -->
       <div class="hero-photo">
         <div class="photo-wrap">
-          <img src="1774271379706.jpg" alt="Ozan M." />
+          <img src="/1774271379706.jpg" alt="Ozan M." />
         </div>
       </div>
 
@@ -820,14 +885,14 @@
   <footer class="page-footer">
     <div data-i18n="footer.copy">© Ozan M. · Portfolio</div>
     <div class="footer-links">
-      <a href="contact.html" data-i18n="footer.contact">Contact</a>
-      <a href="resume.html" data-i18n="footer.resume">Resume</a>
-      <a href="ML Projects.html" data-i18n="footer.projects">Projects</a>
+      <a href="/contact/" data-i18n="footer.contact">Contact</a>
+      <a href="/resume/" data-i18n="footer.resume">Resume</a>
+      <a href="/ml/" data-i18n="footer.projects">Projects</a>
     </div>
   </footer>
 
   <!-- Chatbot -->
-  <script src="chatbot.js"></script>
+  <script src="/chatbot.js"></script>
 
   <!-- Three.js via import map -->
   <script type="importmap">
@@ -866,7 +931,12 @@
         'hero.subtitle':    'Veri Analisti · Data Scientist · ML Engineer',
         'hero.title':       'Veriyi <span class="accent">AI Zekasına</span> Dönüştür',
         'hi.tag':           "Merhaba, ben <strong>Ozan</strong>",
-        'hero.bio':         "Verinin gücüyle iş kararlarını dönüştüren bir Data Scientist ve ML Engineer'ım. Makine öğrenmesi, derin öğrenme, computer vision ve tahminsel analitik üzerine çalışıyorum. İNG HUB Datathon'da Top 8, Haier Europe Datathon'da Top 4 derecesi.",
+        'hero.bio':         "Makine öğrenmesi ve yapay zekâyı ölçülebilir iş sonuçlarına dönüştürüyorum: talep tahmini, müşteri analitiği, görüntü işleme ve karar destek sistemleri. Kaggle Grandmaster · Competition Master. İNG HUB Datathon Top 8, Haier Europe Datathon Top 4.",
+        'proof.gm':         'Kaggle Grandmaster',
+        'proof.cm':         'Competition Master',
+        'proof.ing':        'İNG HUB Datathon — Top 8',
+        'proof.haier':      'Haier Europe Datathon — Top 4',
+        'proof.vesuvius':   'Vesuvius Challenge — 1/1391',
         'hero.cta.work':    'ML Çalışmalarını Gör',
         'hero.cta.contact': 'İletişime Geç',
 
@@ -899,7 +969,12 @@
         'hero.subtitle':    'Data Analyst · Data Scientist · ML Engineer',
         'hero.title':       'Transform Data into <span class="accent">AI Intelligence</span>',
         'hi.tag':           "Hi, I'm <strong>Ozan</strong>",
-        'hero.bio':         "I'm a Data Scientist and ML Engineer who transforms business decisions through the power of data. I work on machine learning, deep learning, computer vision and predictive analytics. Top 8 at İNG HUB Datathon, Top 4 at Haier Europe Datathon.",
+        'hero.bio':         "I turn machine learning and AI into measurable business outcomes — demand forecasting, customer analytics, computer vision and decision-support systems. Kaggle Grandmaster · Competition Master. Top 8 at İNG HUB Datathon, Top 4 at Haier Europe Datathon.",
+        'proof.gm':         'Kaggle Grandmaster',
+        'proof.cm':         'Competition Master',
+        'proof.ing':        'İNG HUB Datathon — Top 8',
+        'proof.haier':      'Haier Europe Datathon — Top 4',
+        'proof.vesuvius':   'Vesuvius Challenge — 1/1391',
         'hero.cta.work':    'View ML Work',
         'hero.cta.contact': 'Get in Touch',
 
