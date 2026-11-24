@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ozan-mohurcu.github.io/sitemap.xml
+Sitemap: https://ozanmhrc.com/sitemap.xml
