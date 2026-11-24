@@ -433,7 +433,7 @@ document.addEventListener("DOMContentLoaded", function () {
         icon.setAttribute("aria-expanded", "false");
         icon.setAttribute("role", "button");
         icon.setAttribute("tabindex", "0");
-        icon.innerHTML = "<img class=\"chat-icon-image\" src=\"Graident%20Ai%20Robot.jpg\" alt=\"\" aria-hidden=\"true\" />";
+        icon.innerHTML = "<img class=\"chat-icon-image\" src=\"/img/chat-robot.webp\" alt=\"\" aria-hidden=\"true\" />";
 
         return icon;
     }

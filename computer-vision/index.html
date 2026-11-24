@@ -402,7 +402,7 @@
       <div class="card" data-fx>
         <div class="image-frame placeholder reveal-item" id="vesuvius-img-wrap">
           <img src="/img/vesuvius.webp" alt="Vesuvius Challenge Surface Detection"
-               onerror="this.parentElement.classList.add('placeholder'); this.style.display='none'; this.nextElementSibling && (this.nextElementSibling.style.display='block');" />
+               onerror="this.parentElement.classList.add('placeholder'); this.style.display='none'; this.nextElementSibling && (this.nextElementSibling.style.display='block');" loading="lazy" decoding="async" />
           <span style="display:none">VESUVIUS<br/>CHALLENGE<br/>img/vesuvius.png</span>
         </div>
         <div class="content">
@@ -428,7 +428,7 @@
     <div class="card-wrap">
       <div class="card" data-fx>
         <div class="image-frame reveal-item">
-          <img src="/img/trafik.webp" alt="Real-time Traffic Hazard System" />
+          <img src="/img/trafik.webp" alt="Real-time Traffic Hazard System" loading="lazy" decoding="async" />
         </div>
         <div class="content">
           <div class="tags reveal-item">
@@ -452,7 +452,7 @@
     <div class="card-wrap">
       <div class="card" data-fx>
         <div class="image-frame reveal-item">
-          <img src="/img/cat&dog.webp" alt="Cat &amp; Dog CNN" />
+          <img src="/img/cat&dog.webp" alt="Cat &amp; Dog CNN" loading="lazy" decoding="async" />
         </div>
         <div class="content">
           <div class="tags reveal-item">
@@ -476,7 +476,7 @@
     <div class="card-wrap">
       <div class="card" data-fx>
         <div class="image-frame reveal-item">
-          <img src="/img/patato.webp" alt="Potato Leaf Disease" />
+          <img src="/img/patato.webp" alt="Potato Leaf Disease" loading="lazy" decoding="async" />
         </div>
         <div class="content">
           <div class="tags reveal-item">
@@ -508,8 +508,8 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        "three": "/vendor/three/three.module.min.js",
+        "three/addons/": "/vendor/three/jsm/"
       }
     }
   </script>
@@ -875,5 +875,6 @@
     }, 1500);
   </script>
 
+  <script src="/chatbot.js" defer></script>
 </body>
 </html>
