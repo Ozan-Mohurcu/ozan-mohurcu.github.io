@@ -1,11 +1,22 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="NLP projects by Ozan M. — sentiment analysis, topic modeling, machine translation, transformer fine-tuning." />
-  <meta name="author" content="Ozan M." />
-  <title>NLP Projects — Ozan M.</title>
+  <meta name="description" content="NLP projects by Ozan Möhürcü — sentiment analysis, topic modeling, machine translation, transformer fine-tuning." />
+  <meta name="author" content="Ozan Möhürcü" />
+  <title>NLP Projects — Ozan Möhürcü</title>
+  <link rel="canonical" href="https://ozan-mohurcu.github.io/nlp/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ozan Möhürcü" />
+  <meta property="og:title" content="NLP Projects — Ozan Möhürcü" />
+  <meta property="og:description" content="NLP projects by Ozan Möhürcü — sentiment analysis, topic modeling, machine translation, transformer fine-tuning." />
+  <meta property="og:url" content="https://ozan-mohurcu.github.io/nlp/" />
+  <meta property="og:image" content="https://ozan-mohurcu.github.io/1774271379706.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="NLP Projects — Ozan Möhürcü" />
+  <meta name="twitter:description" content="NLP projects by Ozan Möhürcü — sentiment analysis, topic modeling, machine translation, transformer fine-tuning." />
+  <meta name="twitter:image" content="https://ozan-mohurcu.github.io/1774271379706.jpg" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XL6YG0LSV2"></script>
@@ -329,7 +340,7 @@
 
   <nav class="nav">
     <div class="nav-inner">
-      <a class="brand" href="/">Ozan M. · Data Scientist</a>
+      <a class="brand" href="/">Ozan Möhürcü</a>
       <div class="nav-links">
         <a href="/" data-i18n="nav.home">Home</a>
         <a href="/resume/" data-i18n="nav.resume">Resume</a>
@@ -358,7 +369,7 @@
     <div class="card-wrap">
       <div class="card" data-fx>
         <div class="image-frame reveal-item">
-          <img src="/img/akkadian.png" alt="Akkadian Machine Translation ByT5" />
+          <img src="/img/akkadian.webp" alt="Akkadian Machine Translation ByT5" />
         </div>
         <div class="content">
           <div class="tags reveal-item">
@@ -383,7 +394,7 @@
     <div class="card-wrap">
       <div class="card" data-fx>
         <div class="image-frame reveal-item">
-          <img src="/img/saglık.png" alt="Türkiye Sağlık Turizmi NLP" />
+          <img src="/img/saglık.webp" alt="Türkiye Sağlık Turizmi NLP" />
         </div>
         <div class="content">
           <div class="tags reveal-item">
@@ -407,7 +418,7 @@
     <div class="card-wrap">
       <div class="card" data-fx>
         <div class="image-frame reveal-item">
-          <img src="/img/yangın.png" alt="Yangın Tweet Analizi" />
+          <img src="/img/yangın.webp" alt="Yangın Tweet Analizi" />
         </div>
         <div class="content">
           <div class="tags reveal-item">
@@ -430,7 +441,7 @@
   </section>
 
   <footer class="page-footer">
-    <div data-i18n="footer.copy">© Ozan M. · Portfolio</div>
+    <div data-i18n="footer.copy">© Ozan Möhürcü · Portfolio</div>
     <div class="footer-links">
       <a href="/contact/" data-i18n="footer.contact">Contact</a>
       <a href="/resume/" data-i18n="footer.resume">Resume</a>
@@ -477,7 +488,7 @@
         'nlp.cta.github': 'GitHub',
         'nlp.cta.writeup': 'Yazıyı Oku',
 
-        'footer.copy':'© Ozan M. · Portfolyo',
+        'footer.copy':'© Ozan Möhürcü · Portfolyo',
         'footer.contact':'İletişim',
         'footer.resume':'Özgeçmiş',
         'footer.projects':'Projeler'
@@ -505,7 +516,7 @@
         'nlp.cta.github': 'View on GitHub',
         'nlp.cta.writeup': 'Read Write-up',
 
-        'footer.copy':'© Ozan M. · Portfolio',
+        'footer.copy':'© Ozan Möhürcü · Portfolio',
         'footer.contact':'Contact',
         'footer.resume':'Resume',
         'footer.projects':'Projects'
@@ -528,7 +539,7 @@
         b.classList.toggle('active', b.dataset.lang === lang);
       });
     }
-    applyLang(localStorage.getItem('lang') || 'tr');
+    applyLang(localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'));
     document.querySelectorAll('.lang-btn').forEach(b => {
       b.addEventListener('click', () => applyLang(b.dataset.lang));
     });

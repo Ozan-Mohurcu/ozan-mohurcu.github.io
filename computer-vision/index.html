@@ -1,11 +1,22 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Computer Vision projects by Ozan M. — CNN, image segmentation, object detection, deep learning." />
-  <meta name="author" content="Ozan M." />
-  <title>Computer Vision Projects — Ozan M.</title>
+  <meta name="description" content="Computer Vision projects by Ozan Möhürcü — CNN, image segmentation, object detection, deep learning." />
+  <meta name="author" content="Ozan Möhürcü" />
+  <title>Computer Vision Projects — Ozan Möhürcü</title>
+  <link rel="canonical" href="https://ozan-mohurcu.github.io/computer-vision/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ozan Möhürcü" />
+  <meta property="og:title" content="Computer Vision Projects — Ozan Möhürcü" />
+  <meta property="og:description" content="Computer Vision projects by Ozan Möhürcü — CNN, image segmentation, object detection, deep learning." />
+  <meta property="og:url" content="https://ozan-mohurcu.github.io/computer-vision/" />
+  <meta property="og:image" content="https://ozan-mohurcu.github.io/1774271379706.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Computer Vision Projects — Ozan Möhürcü" />
+  <meta name="twitter:description" content="Computer Vision projects by Ozan Möhürcü — CNN, image segmentation, object detection, deep learning." />
+  <meta name="twitter:image" content="https://ozan-mohurcu.github.io/1774271379706.jpg" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XL6YG0LSV2"></script>
@@ -361,7 +372,7 @@
 
   <nav class="nav">
     <div class="nav-inner">
-      <a class="brand" href="/">Ozan M. · Data Scientist</a>
+      <a class="brand" href="/">Ozan Möhürcü</a>
       <div class="nav-links">
         <a href="/" data-i18n="nav.home">Home</a>
         <a href="/resume/" data-i18n="nav.resume">Resume</a>
@@ -390,7 +401,7 @@
     <div class="card-wrap">
       <div class="card" data-fx>
         <div class="image-frame placeholder reveal-item" id="vesuvius-img-wrap">
-          <img src="/img/vesuvius.png" alt="Vesuvius Challenge Surface Detection"
+          <img src="/img/vesuvius.webp" alt="Vesuvius Challenge Surface Detection"
                onerror="this.parentElement.classList.add('placeholder'); this.style.display='none'; this.nextElementSibling && (this.nextElementSibling.style.display='block');" />
           <span style="display:none">VESUVIUS<br/>CHALLENGE<br/>img/vesuvius.png</span>
         </div>
@@ -417,7 +428,7 @@
     <div class="card-wrap">
       <div class="card" data-fx>
         <div class="image-frame reveal-item">
-          <img src="/img/trafik.png" alt="Real-time Traffic Hazard System" />
+          <img src="/img/trafik.webp" alt="Real-time Traffic Hazard System" />
         </div>
         <div class="content">
           <div class="tags reveal-item">
@@ -441,7 +452,7 @@
     <div class="card-wrap">
       <div class="card" data-fx>
         <div class="image-frame reveal-item">
-          <img src="/img/cat&dog.png" alt="Cat &amp; Dog CNN" />
+          <img src="/img/cat&dog.webp" alt="Cat &amp; Dog CNN" />
         </div>
         <div class="content">
           <div class="tags reveal-item">
@@ -465,7 +476,7 @@
     <div class="card-wrap">
       <div class="card" data-fx>
         <div class="image-frame reveal-item">
-          <img src="/img/patato.png" alt="Potato Leaf Disease" />
+          <img src="/img/patato.webp" alt="Potato Leaf Disease" />
         </div>
         <div class="content">
           <div class="tags reveal-item">
@@ -485,7 +496,7 @@
   </section>
 
   <footer class="page-footer">
-    <div data-i18n="footer.copy">© Ozan M. · Portfolio</div>
+    <div data-i18n="footer.copy">© Ozan Möhürcü · Portfolio</div>
     <div class="footer-links">
       <a href="/contact/" data-i18n="footer.contact">Contact</a>
       <a href="/resume/" data-i18n="footer.resume">Resume</a>
@@ -543,7 +554,7 @@
         'cnn.cta.github': 'GitHub',
         'cnn.cta.inprogress': 'case study · devam ediyor',
 
-        'footer.copy':'© Ozan M. · Portfolyo',
+        'footer.copy':'© Ozan Möhürcü · Portfolyo',
         'footer.contact':'İletişim',
         'footer.resume':'Özgeçmiş',
         'footer.projects':'Projeler'
@@ -576,7 +587,7 @@
         'cnn.cta.github': 'View on GitHub',
         'cnn.cta.inprogress': 'case study · in progress',
 
-        'footer.copy':'© Ozan M. · Portfolio',
+        'footer.copy':'© Ozan Möhürcü · Portfolio',
         'footer.contact':'Contact',
         'footer.resume':'Resume',
         'footer.projects':'Projects'
@@ -599,7 +610,7 @@
         b.classList.toggle('active', b.dataset.lang === lang);
       });
     }
-    applyLang(localStorage.getItem('lang') || 'tr');
+    applyLang(localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'));
     document.querySelectorAll('.lang-btn').forEach(b => {
       b.addEventListener('click', () => applyLang(b.dataset.lang));
     });

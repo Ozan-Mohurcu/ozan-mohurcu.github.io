@@ -1,11 +1,22 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Get in touch with Ozan M. — Data Scientist & ML Engineer based in Istanbul." />
-  <meta name="author" content="Ozan M." />
-  <title>Contact — Ozan M.</title>
+  <meta name="description" content="Get in touch with Ozan Möhürcü — Data Scientist &amp; ML Engineer based in Istanbul." />
+  <meta name="author" content="Ozan Möhürcü" />
+  <title>Contact — Ozan Möhürcü · Data Scientist &amp; ML Engineer</title>
+  <link rel="canonical" href="https://ozan-mohurcu.github.io/contact/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ozan Möhürcü" />
+  <meta property="og:title" content="Contact — Ozan Möhürcü · Data Scientist &amp; ML Engineer" />
+  <meta property="og:description" content="Get in touch with Ozan Möhürcü — Data Scientist &amp; ML Engineer based in Istanbul." />
+  <meta property="og:url" content="https://ozan-mohurcu.github.io/contact/" />
+  <meta property="og:image" content="https://ozan-mohurcu.github.io/1774271379706.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Contact — Ozan Möhürcü · Data Scientist &amp; ML Engineer" />
+  <meta name="twitter:description" content="Get in touch with Ozan Möhürcü — Data Scientist &amp; ML Engineer based in Istanbul." />
+  <meta name="twitter:image" content="https://ozan-mohurcu.github.io/1774271379706.jpg" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XL6YG0LSV2"></script>
@@ -420,7 +431,7 @@
 
   <nav class="nav">
     <div class="nav-inner">
-      <a class="brand" href="/">Ozan M. · Data Scientist</a>
+      <a class="brand" href="/">Ozan Möhürcü</a>
       <div class="nav-links">
         <a href="/" data-i18n="nav.home">Home</a>
         <a href="/resume/" data-i18n="nav.resume">Resume</a>
@@ -528,7 +539,7 @@
   </main>
 
   <footer class="page-footer">
-    <div data-i18n="footer.copy">© Ozan M. · Portfolio</div>
+    <div data-i18n="footer.copy">© Ozan Möhürcü · Portfolio</div>
     <div class="footer-links">
       <a href="/resume/" data-i18n="footer.resume">Resume</a>
       <a href="/ml/" data-i18n="footer.projects">Projects</a>
@@ -559,7 +570,7 @@
         'contact.form.success': '✓ Mesajın gönderildi. En kısa zamanda yanıtlayacağım.',
         'contact.form.error': 'Bir sorun oluştu. Lütfen daha sonra tekrar dene.',
 
-        'footer.copy':'© Ozan M. · Portfolyo',
+        'footer.copy':'© Ozan Möhürcü · Portfolyo',
         'footer.resume':'Özgeçmiş',
         'footer.projects':'Projeler',
         'footer.home':'Ana Sayfa'
@@ -582,7 +593,7 @@
         'contact.form.success': "✓ Your message was sent. I'll reply soon.",
         'contact.form.error': 'Something went wrong. Please try again later.',
 
-        'footer.copy':'© Ozan M. · Portfolio',
+        'footer.copy':'© Ozan Möhürcü · Portfolio',
         'footer.resume':'Resume',
         'footer.projects':'Projects',
         'footer.home':'Home'
@@ -601,7 +612,7 @@
         b.classList.toggle('active', b.dataset.lang === lang);
       });
     }
-    applyLang(localStorage.getItem('lang') || 'tr');
+    applyLang(localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'));
     document.querySelectorAll('.lang-btn').forEach(b => {
       b.addEventListener('click', () => applyLang(b.dataset.lang));
     });
@@ -625,7 +636,7 @@
       errorEl.style.display = 'none';
 
       const btn = document.querySelector('.submit-btn');
-      const lang = localStorage.getItem('lang') || 'tr';
+      const lang = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
       const sendingLabel = lang === 'tr' ? 'Gönderiliyor…' : 'Sending…';
       const originalHTML = btn.innerHTML;
       btn.innerHTML = `<span>${sendingLabel}</span>`;
