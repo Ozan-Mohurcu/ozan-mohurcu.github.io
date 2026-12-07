@@ -501,6 +501,11 @@
       <div class="card-title" data-i18n="contact.form.title">Mail gönder</div>
 
       <form id="contactForm" novalidate>
+        <!-- Spam trap: hidden from people, bots tend to fill it -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="form-row">
           <div class="field">
             <label for="firstName" data-i18n="contact.form.first">First name</label>
@@ -622,8 +627,20 @@
        ============================================================ */
     emailjs.init("a980Eo8-kE9tB5yv9");
 
+    const formOpenedAt = Date.now();
+
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
+
+      // Spam guard: filled trap field, or submitted within 3s of page load -> pretend success, send nothing
+      const trap = document.getElementById('website').value;
+      if (trap || Date.now() - formOpenedAt < 3000) {
+        const ok = document.getElementById('successMessage');
+        ok.style.display = 'block';
+        this.reset();
+        setTimeout(() => { ok.style.display = 'none'; }, 5000);
+        return;
+      }
 
       const firstName = document.getElementById('firstName').value.trim();
       const lastName  = document.getElementById('lastName').value.trim();
